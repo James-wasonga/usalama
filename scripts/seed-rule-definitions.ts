@@ -1,15 +1,3 @@
-/**
- * Publishes Usalama's rule registry to Arkiv, once — so anyone can query exactly which rules
- * exist and what each one checks for, verifiably on-chain, without reading this repo's source.
- * This is the Open Source pillar made concrete: a third party could build their own dashboard or
- * re-implementation against this public registry alone.
- *
- * Re-running this script is safe but will publish duplicates — rule definitions are `readonly`,
- * so there's no "update in place"; if a rule's description changes, publish a new one and treat
- * the old entity as superseded (its id is still queryable for history).
- *
- * Run with: USALAMA_PRIVATE_KEY=0x... node --experimental-strip-types scripts/seed-rule-definitions.ts
- */
 import { allRules, createWriteClient, publishRuleDefinitions } from "@usalama/core"
 
 async function main() {
